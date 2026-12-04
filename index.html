@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hanukkah Wrap-Up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: íntimo y festivo, un recorrido personal de fin de año
+   IDEA una januquiá que se enciende mientras leés: un "wrapped" contado con luz
+   PICTURE januquiá geométrica de velas celestes; cada dimensión tiene una forma Bauhaus
+   COLOUR noche índigo, velas celeste, llama dorada; rosa, azul, amarillo y lavanda para las dimensiones
+   TYPE Outfit 700/800 para las frases grandes, Outfit 400/500 para el texto
+   LAYOUT escenas a pantalla completa, frase al centro y januquiá abajo; la actividad en dos columnas, una en el celular */
+:root{color-scheme:dark;--bg:#0E1540;--bg2:#17215E;--ink:#F4F5FF;--mute:#B4BCE4;--line:rgba(255,255,255,.16);--sky:#A9C9F5;--flame:#FFB23F;--card:rgba(255,255,255,.055)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:17px/1.55 Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;line-height:1.15;min-height:52px;padding:0 26px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:transparent;font-weight:600;font-size:18px;transition:background .2s,transform .15s}
+.b:hover{background:rgba(255,255,255,.08)}.b:active{transform:scale(.97)}
+.b.pri{background:var(--flame);color:#1B1538;border-color:transparent}.b.pri:hover{background:#FFC363}
+.b:disabled{opacity:.45;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) max(4vw,16px) 14px;z-index:20;pointer-events:none}
+.top{transition:opacity .4s}.top.off{opacity:0;visibility:hidden}
+.brand{font-weight:600;font-size:15px;letter-spacing:.01em;color:var(--mute)}
+.skip{pointer-events:auto;min-height:40px;font-size:15px;padding:0 16px;background:rgba(14,21,64,.7);backdrop-filter:blur(8px)}
+.hr{display:flex;align-items:center;gap:6px}
+.lg{display:inline-flex;align-items:center;pointer-events:auto;font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--mute)}
+.lg button{background:none;border:0;padding:0 7px;min-width:34px;min-height:40px;color:inherit;font:inherit;letter-spacing:inherit;opacity:.5;transition:opacity .2s}
+.lg button:hover{opacity:.9}
+.lg button[aria-pressed=true]{opacity:1;color:var(--ink)}
+.lg span{opacity:.3}
+html[data-mood] .lg,html[data-mood] .lg button[aria-pressed=true]{color:#0E1540}
+.lgrow{display:flex;justify-content:flex-end;margin:-18px 0 6px}
+@media(max-width:380px){.brand{font-size:13px}.skip{padding:0 12px;font-size:14px}}
+body{transition:background-color .8s,color .8s}
+html[data-mood=sky] body{background:#A9C9F5;color:#0E1540}
+html[data-mood=sun] body{background:#FFD15C;color:#0E1540}
+html[data-mood] .brand{color:#0E1540}
+html[data-mood] #jfix .cn{fill:#0E1540}
+.cn{transition:fill .8s}
+.stick{min-height:100svh;display:grid;align-items:center;justify-items:start;padding:calc(64px + env(safe-area-inset-top,0px)) max(5vw,18px) 24svh}
+.lines{display:grid;width:100%;max-width:1500px;margin:0 auto;gap:20svh}
+.anim .scene{height:calc(var(--n,1)*85svh + 100svh)}
+.scene{position:relative}
+.anim .stick{position:sticky;top:0;height:100svh;min-height:0}
+.anim .lines{gap:0}
+.anim .lines>.line{grid-area:1/1;opacity:0;pointer-events:none;transform:translateY(60px);transition:opacity .45s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.anim .lines>.line.past{transform:translateY(-60px)}
+.anim .lines>.line.on{opacity:1;transform:none;pointer-events:auto;transition:opacity .25s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.anim .w{display:inline-block;opacity:0;transform:translateY(.55em) rotate(3deg);transition:opacity .25s,transform .25s}
+.anim .line.on .w{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*70ms + 120ms)}
+.anim .line.on .btns{animation:bin .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:.6s}
+.anim .line.on .hint{animation:bin .7s both;animation-delay:.9s}
+@keyframes bin{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.line{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+.t{font-size:clamp(46px,min(11.6vw,15svh),160px);font-weight:800;line-height:.98;letter-spacing:-.045em;max-width:13ch;margin:0;text-wrap:balance}
+.t.m{font-size:clamp(38px,min(8.4vw,10svh),112px);max-width:17ch;line-height:1}
+.t.xl{font-size:clamp(64px,min(16vw,15svh),230px);line-height:.9;max-width:9ch}
+.sf{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.015em;font-size:1.1em;line-height:.9}
+.q{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.02em;line-height:1.02;max-width:20ch}
+.q .sm{font-family:Outfit,system-ui,sans-serif;font-style:normal}
+.q b{font-family:Outfit,system-ui,sans-serif;font-style:normal;font-weight:800;letter-spacing:-.04em;color:var(--flame);font-size:.86em}
+.sm{display:block;font-size:.42em;font-weight:600;letter-spacing:-.02em;opacity:.62;margin-bottom:.25em;line-height:1.1}
+.fy{color:var(--flame)}.sk{color:var(--sky)}
+.mu{opacity:.45}
+.c1{color:#F4A3B8}.c2{color:#7FB2F5}.c3{color:#FFD15C}.c4{color:#B9A4F7}
+html[data-mood] .fy{color:#C2410C}
+.sub{font-size:clamp(19px,2.2vw,26px);opacity:.75;max-width:30ch;margin:28px 0 0}
+.kick{font-size:clamp(17px,1.9vw,22px);font-weight:600;margin:0 0 20px;opacity:.75}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:44px}
+.hero .stick{padding-bottom:10svh}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,1.1vw,12px);width:min(300px,52vw,32svh);margin-bottom:clamp(24px,5svh,48px)}
+.tiles svg{display:block;width:100%;height:auto;opacity:0;transform:scale(.6);animation:tin .9s cubic-bezier(.2,1.2,.3,1) forwards}
+@keyframes tin{to{opacity:1;transform:none}}
+.hint{margin-top:clamp(28px,6svh,56px);font-size:15px;color:var(--mute);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.hint i{width:2px;height:34px;background:linear-gradient(var(--mute),transparent);animation:dr 1.8s ease-in-out infinite}
+@keyframes dr{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+#jfix{position:fixed;left:50%;bottom:calc(3svh + env(safe-area-inset-bottom,0px));width:min(520px,88vw,46svh*2.2);transform:translateX(-50%);opacity:0;transition:opacity .7s;pointer-events:none;z-index:2}
+#jfix.on{opacity:1}
+html:not(.anim) #jfix{display:none}
+@media(min-width:900px){#jfix{left:auto;right:5vw;transform:none;width:min(400px,30vw)}.stick{padding-bottom:20svh}}
+.jk{display:block;width:100%;height:auto;overflow:visible}
+.fl{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .6s,transform .8s cubic-bezier(.2,1.5,.4,1)}
+.fl.on{opacity:1;transform:none}
+.fp{transform-box:fill-box;transform-origin:50% 100%;animation:fk 2.2s ease-in-out infinite alternate}
+@keyframes fk{0%{transform:none}50%{transform:scale(.93,1.07)}100%{transform:scale(1.04,.95) rotate(2deg)}}
+</style>
+
+<header class="top"><span class="brand" data-i="brand">Jánuka 5787 · 2026</span><div class="hr"><div class="lg" role="group" aria-label="Idioma / Language"></div><button class="b skip" id="skip" data-i="skip" hidden>Ir a mis velas</button></div></header>
+
+<div id="jfix" aria-hidden="true"></div>
+
+<main id="story">
+  <section class="scene hero" style="--n:.5">
+    <div class="stick"><div class="lines">
+      <div class="line" data-first data-lit="0">
+        <div class="tiles" id="tiles" aria-hidden="true"></div>
+        <h1 class="t" data-i="h1">Celebramos <span class="sf sk">una nueva</span> Jánuka</h1>
+        <div class="hint" data-i="hint">Deslizá hacia abajo<i></i></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="scene" style="--n:3">
+    <div class="stick"><div class="lines">
+      <div class="line" data-lit="1"><p class="t" data-i="a1"><span class="sm">Pero además,</span>nos acercamos al <span class="fy">final del año.</span></p></div>
+      <div class="line" data-lit="2"><p class="t m" data-i="a2">Así que aprovechemos para pensar en <span class="sf fy">las luces</span> que prendimos.</p></div>
+      <div class="line" data-lit="3" data-bg="sky"><p class="t xl" data-i="a3"><span class="sm">Así es.</span>Hagamos nuestro <span class="sf">Wrap Up</span> de Jánuka</p></div>
+    </div></div>
+  </section>
+
+  <section class="scene" style="--n:4">
+    <div class="stick"><div class="lines">
+      <div class="line" data-lit="3"><p class="t m" data-i="b1">Cuando los macabeos recuperaron el Templo, encontraron aceite para <span class="sf fy">una sola noche.</span></p></div>
+      <div class="line" data-lit="3"><p class="t xl" data-i="b2">Y el aceite <span class="sf fy">duró ocho.</span></p></div>
+      <div class="line" data-lit="3"><p class="t m q" data-i="b3"><span class="sm">El rabino Jonathan Sacks se pregunta:</span>“¿Qué tuvo de milagroso <b>la primera noche?”</b></p></div>
+      <div class="line" data-lit="3"><p class="t m" data-i="b4"><span class="sm">Ese día había aceite.</span>Que la vela se encendiera era <span class="sf sk">lo normal.</span></p></div>
+    </div></div>
+  </section>
+
+  <section class="scene" style="--n:1">
+    <div class="stick"><div class="lines">
+      <div class="line" data-lit="3" data-hold>
+        <p class="t" data-i="c1">¿Dónde está <span class="sf fy">el milagro</span> entonces?</p>
+        <div class="btns"><button class="b" data-a="no" data-i="cNo">No sé</button><button class="b pri" data-a="si" data-i="cYes">Decime</button></div>
+      </div>
+    </div></div>
+  </section>
+
+  <div id="after" hidden>
+    <section class="scene" id="sAns" style="--n:2">
+      <div class="stick"><div class="lines">
+        <div class="line" data-lit="3"><p class="kick" id="kick">El rabino Sacks responde:</p><p class="t" data-i="d1">El milagro es <span class="sf fy">la fe</span> y <span class="sf fy">la iniciativa.</span></p></div>
+        <div class="line" data-lit="3"><p class="t m q" data-i="d2">Fueron a buscar el aceite y, aun sabiendo que no les alcanzaría, <b>decidieron encender las velas.</b></p></div>
+      </div></div>
+    </section>
+
+    <section class="scene" style="--n:2">
+      <div class="stick"><div class="lines">
+        <div class="line" data-lit="3"><p class="t" data-i="e1">Este año seguro prendiste <span class="sf fy">muchas velas.</span></p><p class="sub" data-i="e1s">Quizás no de cera, pero sí velas más espirituales y significativas.</p></div>
+        <div class="line" data-lit="3" data-bg="sun"><p class="t xl" data-i="e2">¿Ah, <span class="sf">no?</span></p></div>
+      </div></div>
+    </section>
+
+    <section class="scene" style="--n:5">
+      <div class="stick"><div class="lines">
+        <div class="line" data-lit="4"><p class="t" data-i="f1"><span class="sm">Seguro</span><span class="sf c1">abrazaste</span> a alguien.</p></div>
+        <div class="line" data-lit="5"><p class="t" data-i="f2"><span class="sm">O</span>alguien <span class="sf c2">te abrazó.</span></p></div>
+        <div class="line" data-lit="6"><p class="t" data-i="f3"><span class="sm">O</span><span class="sf c3">ayudaste</span> a alguien.</p></div>
+        <div class="line" data-lit="7"><p class="t" data-i="f4"><span class="sm">O</span><span class="sf c4">conociste</span> a alguien.</p></div>
+        <div class="line" data-lit="8"><p class="t" data-i="f5"><span class="sm">O</span>diste un <span class="sf fy">paso importante.</span></p></div>
+      </div></div>
+    </section>
+
+    <section class="scene" style="--n:2">
+      <div class="stick"><div class="lines">
+        <div class="line" data-lit="8"><p class="t" data-i="g1">¿Qué velas <span class="sf fy">prendiste</span> este año?</p></div>
+        <div class="line" data-lit="8" data-hold><p class="t xl" data-i="g2">Vamos <span class="sf sk">a verlo.</span></p><div class="btns"><button class="b pri" id="start" data-i="start">Empezar</button></div></div>
+      </div></div>
+    </section>
+
+<style>
+.band{padding:clamp(48px,8vw,110px) max(5vw,16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+.h{font-size:clamp(36px,5.4vw,60px);font-weight:800;letter-spacing:-.035em;line-height:1.04;margin:0 0 16px;text-wrap:balance}
+.lead{font-size:clamp(17px,1.8vw,20px);color:var(--mute);max-width:58ch;margin:0}
+.dims{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:28px 0}
+.dm{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:18px;background:var(--card)}
+.dm b{display:block;font-weight:600}.dm span{display:block;font-size:15px;color:var(--mute);line-height:1.3}
+.sh{flex:none;display:block}
+.fld{display:block;font-size:15px;color:var(--mute);margin:0 0 8px}
+.in{width:100%;min-height:52px;padding:13px 16px;font-size:17px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(4,8,32,.35);color:var(--ink)}
+.in::placeholder{color:rgba(180,188,228,.6)}
+textarea.in{min-height:92px;resize:vertical;line-height:1.4}
+.who{max-width:420px}
+.board{display:grid;gap:20px;margin-top:32px;grid-template-columns:minmax(0,1fr);grid-template-areas:"j" "e" "l"}
+.jb{grid-area:j;text-align:center}
+.jb .jk{max-width:560px;margin:0 auto}
+.jb .jk .hit{cursor:pointer}
+.cnt{font-size:15px;color:var(--mute);margin:6px 0 0}
+.ed{grid-area:e;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,2.4vw,28px);display:grid;gap:20px}
+.edh{display:flex;align-items:center;gap:12px}
+.edh h3{margin:0;font-size:28px;font-weight:700;letter-spacing:-.02em;flex:1}
+.edh h3 small{font-size:16px;font-weight:500;color:var(--mute);margin-left:6px}
+.nv{width:46px;height:46px;flex:none;padding:0;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:24px;line-height:1;display:grid;place-items:center}
+.nv:disabled{opacity:.3}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chip{display:flex;align-items:center;gap:10px;min-height:54px;padding:8px 14px;border-radius:16px;border:1.5px solid var(--line);background:transparent;font-weight:600;text-align:left}
+.chip[aria-checked=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 18%,transparent)}
+.ph{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ph img{width:72px;height:72px;object-fit:cover;border-radius:14px}
+.ph .b{min-height:46px;font-size:16px;padding:0 18px}
+.lnk{background:none;border:0;color:var(--mute);text-decoration:underline;min-height:44px;font-size:15px;padding:0 4px}
+.vis{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.msg{font-size:15px;color:#FFC9A3;min-height:1.4em;margin:-8px 0 0}
+.acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.acts .pri{flex:1 1 220px}
+.lst{grid-area:l;display:grid;gap:6px;align-content:start;list-style:none;margin:0;padding:0}
+.li{width:100%;display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 14px;border-radius:14px;border:1px solid var(--line);background:transparent;text-align:left}
+.li.cur{border-color:var(--sky);background:rgba(169,201,245,.08)}
+.li .n{width:1.4em;color:var(--mute);font-variant-numeric:tabular-nums}
+.li .tt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .off{color:var(--mute)}
+.li .ok{font-size:14px;color:var(--flame);white-space:nowrap}
+.xt{margin-top:28px;background:var(--card);border-radius:22px;padding:6px 20px}
+.xt summary{min-height:56px;display:flex;align-items:center;font-weight:600;font-size:18px;cursor:pointer}
+.xt .g{display:grid;gap:18px;padding:6px 0 22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.go{margin-top:36px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.go .b{min-height:60px;font-size:20px;padding:0 34px}
+.go p{margin:0;color:var(--mute);font-size:16px}
+@media(min-width:900px){
+.board{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:"j e" "l e";align-items:start;column-gap:40px}
+}
+@media(max-width:899px){
+.jb{position:sticky;top:0;z-index:5;background:var(--bg);margin:0 calc(-1*max(5vw,16px));padding:calc(10px + env(safe-area-inset-top,0px)) max(5vw,16px) 8px;border-bottom:1px solid var(--line)}
+.jb .jk{max-width:360px}
+}
+</style>
+
+    <section class="band" id="act">
+      <div class="wrap">
+        <div class="lgrow"><div class="lg" role="group" aria-label="Idioma / Language"></div></div>
+        <h2 class="h" data-i="actH">Tus 8 velas de 2026</h2>
+        <p class="lead" data-i="actLead">Cada vela es algo que encendiste este año. Ponele un nombre, elegí en qué parte de tu vida brilló y, si querés, sumale una foto. Como en Jánuka, la primera va a la derecha y las demás se suman hacia la izquierda.</p>
+        <div class="dims" id="dims"></div>
+        <div class="who"><label class="fld" for="nm" data-i="lblNm">Tu nombre (aparece en tu wrap up)</label><input class="in" id="nm" maxlength="40" autocomplete="given-name" placeholder="Tu nombre" data-pl="phNm"></div>
+
+        <div class="board">
+          <div class="jb"><div id="jb"></div><p class="cnt" id="cnt" aria-live="polite"></p></div>
+
+          <form class="ed" id="ed" novalidate>
+            <div class="edh"><h3 id="edt">Vela 1</h3><button type="button" class="nv" id="prv" aria-label="Vela anterior" data-ar="arPrev">‹</button><button type="button" class="nv" id="nxt" aria-label="Vela siguiente" data-ar="arNext">›</button></div>
+            <div><span class="fld" id="dl" data-i="lblDim">¿En qué parte de tu vida brilló?</span><div class="chips" id="chips" role="radiogroup" aria-labelledby="dl"></div></div>
+            <div><label class="fld" for="vt" data-i="lblVt">¿Qué vela encendiste?</label><input class="in" id="vt" maxlength="48" placeholder="Elegí primero una dimensión"></div>
+            <div><label class="fld" for="vn" data-i="lblVn">Contalo en una frase (opcional)</label><textarea class="in" id="vn" maxlength="160" placeholder="Qué pasó, con quién, por qué importa" data-pl="phVn"></textarea></div>
+            <div><span class="fld" data-i="lblPh">Una foto de ese momento (opcional)</span>
+              <div class="ph"><img id="pim" alt="Foto de la vela" data-at="atPh" hidden><label class="b" for="vf" id="pbt">Sumar foto</label><input class="vis" type="file" id="vf" accept="image/*"><button type="button" class="lnk" id="prm" data-i="rmPh" hidden>Quitar foto</button></div></div>
+            <p class="msg" id="msg" aria-live="polite"></p>
+            <div class="acts"><button class="b pri" id="lit" type="submit">Encender vela</button><button type="button" class="lnk" id="off" data-i="offBtn" hidden>Apagar esta vela</button></div>
+          </form>
+
+          <ol class="lst" id="lst" aria-label="Tus velas" data-ar="arLst"></ol>
+        </div>
+
+        <details class="xt">
+          <summary data-i="more">Sumá más, si querés</summary>
+          <div class="g">
+            <div><label class="fld" for="xsh" data-i="lblSh">El shamash: la vela que encendió a todas las demás</label><textarea class="in" id="xsh" maxlength="140" placeholder="Eso que hizo que todo lo demás pasara" data-pl="phSh"></textarea></div>
+            <div><label class="fld" for="xjk" data-i="lblJk">La januquiá: lo que mantuvo todo junto</label><textarea class="in" id="xjk" maxlength="140" placeholder="Quién o qué te sostuvo este año" data-pl="phJk"></textarea></div>
+            <div><label class="fld" for="xce" data-i="lblCe">Los cerillos: lo que te dio la chispa</label><textarea class="in" id="xce" maxlength="140" placeholder="Una persona, una idea, un momento" data-pl="phCe"></textarea></div>
+          </div>
+        </details>
+
+        <div class="go"><button class="b pri" id="see" data-i="seeBtn" disabled>Ver mi wrap up</button><p id="seeh">Encendé al menos una vela para verlo.</p></div>
+      </div>
+    </section>
+
+<style>
+.res{background:var(--bg2)}
+.rv{transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.anim .rv{opacity:0;transform:translateY(48px)}
+.anim .rv.seen{opacity:1;transform:none}
+.r1{text-align:center}
+.r1 .kick{margin-bottom:10px}
+.r1 .jk{max-width:760px;margin:clamp(28px,5vw,56px) auto 18px}
+.big{font-size:clamp(22px,2.6vw,30px);font-weight:600;margin:0}
+.r2{display:grid;gap:36px;align-items:center;grid-template-columns:minmax(0,1fr)}
+.r2 .tp{display:flex;align-items:center}
+.bars{display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.4em;gap:14px;align-items:center}
+.bar .nm{display:flex;gap:10px;align-items:center;font-weight:600}
+.bar .tr{height:14px;border-radius:7px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar .tr i{display:block;height:100%;border-radius:7px;transition:width 1.2s cubic-bezier(.2,.8,.2,1) .2s}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));margin-top:28px}
+.cd{background:var(--card);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.cd .pic{aspect-ratio:4/3;display:grid;place-items:center;position:relative;overflow:hidden}
+.cd .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cd .bd{padding:16px 18px 20px}
+.cd .mt{font-size:14px;color:var(--mute);margin:0 0 6px;display:flex;gap:8px;align-items:center}
+.cd h4{margin:0;font-size:21px;line-height:1.2;letter-spacing:-.01em;overflow-wrap:anywhere}
+.cd p{margin:8px 0 0;color:var(--mute);font-size:16px;line-height:1.4;overflow-wrap:anywhere}
+.xs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:28px}
+.xs div{border-top:1px solid var(--line);padding-top:14px}
+.xs b{display:block;font-size:15px;color:var(--mute);font-weight:500;margin-bottom:6px}
+.close{margin-top:clamp(40px,7vw,88px)}
+.res .t.m{font-size:clamp(40px,7vw,96px)}
+.tp .sh{width:34px;height:34px}
+.tp{flex-wrap:wrap;gap:8px!important;margin-bottom:22px}
+.qt{font-size:clamp(24px,3vw,36px);font-weight:700;letter-spacing:-.03em;line-height:1.1;max-width:24ch;margin:0;text-wrap:balance}
+.nx{margin-top:26px;max-width:640px}
+.dlb{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.dlb .b{flex:1 1 220px}
+@media(min-width:900px){.dlb .b{flex:0 0 auto}}
+.st{color:var(--mute);font-size:16px;margin:16px 0 0;min-height:1.5em}
+@media(min-width:900px){.r2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:520px){.bar{grid-template-columns:minmax(0,7.2em) minmax(0,1fr) 2em;gap:10px}}
+</style>
+
+    <section class="res" id="res" hidden>
+      <div class="band r1 rv"><div class="wrap">
+        <div class="lgrow"><div class="lg" role="group" aria-label="Idioma / Language"></div></div>
+        <p class="kick" data-i="brand">Jánuka 5787 · 2026</p>
+        <h2 class="h" id="rn">Tu wrap up de Jánuka</h2>
+        <div id="rj"></div>
+        <p class="big" id="rc"></p>
+      </div></div>
+      <div class="band rv"><div class="wrap r2">
+        <div><div class="tp" id="rts"></div><h3 class="h" id="rt" style="margin:0"></h3><p class="lead" id="rtd" style="margin-top:14px"></p></div>
+        <div class="bars" id="rb"></div>
+      </div></div>
+      <div class="band rv"><div class="wrap">
+        <h3 class="h" data-i="rCandles">Las velas que encendiste</h3>
+        <div class="cards" id="rcd"></div>
+        <div class="xs" id="rx"></div>
+      </div></div>
+      <div class="band rv"><div class="wrap">
+        <p class="qt sm2" data-i="rQt">Cada vela nueva se celebra, y ninguna reemplaza a las anteriores: juntas hacen la luz.</p>
+        <p class="t m close" data-i="rClose">¿Qué velas vas a <span class="sf fy">prender</span> en 2027?</p>
+        <div class="nx"><label class="fld" for="xnx" data-i="lblNx">Si querés, anotá acá las velas que querés prender en 2027</label><textarea class="in" id="xnx" maxlength="240" placeholder="Ej: viajar con mi familia, empezar un proyecto, aprender a cocinar" data-pl="phNx"></textarea></div>
+        <p class="lead" style="margin-top:20px" data-i="rSave">Guardá tu wrap up y compartilo con quienes quieras.</p>
+        <div class="dlb"><button class="b pri" id="dpdf" data-i="dpdf">Descargar PDF</button><button class="b" id="dpng" data-i="dpng">Descargar imagen para compartir</button><button class="b" id="edit" data-i="edit">Editar mis velas</button></div>
+        <p class="st" id="st" aria-live="polite"></p>
+        <button class="lnk" id="rst" data-i="rst">Borrar todo y empezar de nuevo</button>
+      </div></div>
+    </section>
+  </div>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!RM)document.documentElement.classList.add('anim');
+const ANIM=!RM;
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ---------- idioma ---------- */
+const LSK='januca-lang';
+let L='es';
+try{const sv=localStorage.getItem(LSK);if(sv==='en'||sv==='es')L=sv}catch(e){}
+const ATT=[['pl','placeholder'],['ar','aria-label'],['at','alt']];
+const T={es:{},en:{
+brand:'Hanukkah 5787 · 2026',skip:'Go to my candles',hint:'Scroll down<i></i>',
+h1:`We celebrate <span class="sf sk">a new</span> Hanukkah`,
+a1:`<span class="sm">But also,</span>we're getting close to the <span class="fy">end of the year.</span>`,
+a2:`So let's take the chance to think about <span class="sf fy">the lights</span> we lit.`,
+a3:`<span class="sm">That's right.</span>Let's do our Hanukkah <span class="sf">Wrap Up</span>`,
+b1:`When the Maccabees took back the Temple, they found oil for <span class="sf fy">just one night.</span>`,
+b2:`And the oil <span class="sf fy">lasted eight.</span>`,
+b3:`<span class="sm">Rabbi Jonathan Sacks asks:</span>“What was miraculous about <b>the first night?”</b>`,
+b4:`<span class="sm">That day, there was oil.</span>For the candle to burn was <span class="sf sk">only natural.</span>`,
+c1:`So where is <span class="sf fy">the miracle</span> then?`,cNo:`I don't know`,cYes:`Tell me`,
+d1:`The miracle is <span class="sf fy">faith</span> and <span class="sf fy">initiative.</span>`,
+d2:`They went to get the oil and, even knowing it wouldn't be enough, <b>decided to light the candles.</b>`,
+e1:`This year you surely lit <span class="sf fy">many candles.</span>`,
+e1s:`Maybe not wax ones, but candles that were more spiritual and meaningful.`,
+e2:`Not <span class="sf">convinced?</span>`,
+f1:`<span class="sm">You surely</span><span class="sf c1">hugged</span> someone.`,
+f2:`<span class="sm">Or</span>someone <span class="sf c2">hugged you.</span>`,
+f3:`<span class="sm">Or</span>you <span class="sf c3">helped</span> someone.`,
+f4:`<span class="sm">Or</span>you <span class="sf c4">met</span> someone.`,
+f5:`<span class="sm">Or</span>you took an <span class="sf fy">important step.</span>`,
+g1:`What candles did you <span class="sf fy">light</span> this year?`,
+g2:`Let's <span class="sf sk">take a look.</span>`,start:`Start`,
+actH:`Your 8 candles of 2026`,
+actLead:`Each candle is something you lit this year. Give it a name, choose which part of your life it lit up and, if you like, add a photo. As on Hanukkah, the first one goes on the right and the others are added toward the left.`,
+lblNm:`Your name (shown on your wrap up)`,phNm:`Your name`,
+arPrev:`Previous candle`,arNext:`Next candle`,
+lblDim:`Which part of your life did it light up?`,lblVt:`What candle did you light?`,
+lblVn:`Tell it in one sentence (optional)`,phVn:`What happened, with whom, why it matters`,
+lblPh:`A photo of that moment (optional)`,atPh:`Candle photo`,rmPh:`Remove photo`,offBtn:`Turn this candle off`,
+arLst:`Your candles`,more:`Add more, if you like`,
+lblSh:`The shamash: the candle that lit all the others`,phSh:`The thing that made everything else happen`,
+lblJk:`The menorah: what held everything together`,phJk:`Who or what held you up this year`,
+lblCe:`The matches: what gave you the spark`,phCe:`A person, an idea, a moment`,
+seeBtn:`See my wrap up`,
+rCandles:`The candles you lit`,
+rQt:`Every new candle is celebrated, and none replaces the ones before: together they make the light.`,
+rClose:`What candles will you <span class="sf fy">light</span> in 2027?`,
+rSave:`Save your wrap up and share it with the people you love.`,
+lblNx:`If you like, jot down the candles you want to light in 2027`,phNx:`E.g. travel with my family, start a project, learn to cook`,
+dpdf:`Download PDF`,dpng:`Download image to share`,edit:`Edit my candles`,rst:`Delete everything and start over`
+}};
+const DT={
+es:{fam:{n:'Familia',d:'Los de casa, cerca o lejos',p:'Ej: volvimos a cenar juntos los viernes'},
+    pro:{n:'Profesional',d:'Trabajo, estudio y proyectos',p:'Ej: me animé a liderar un proyecto'},
+    ami:{n:'Amigos',d:'La familia que elegimos',p:'Ej: retomé el contacto con una amiga'},
+    per:{n:'Personal',d:'Vos con vos',p:'Ej: empecé a correr'}},
+en:{fam:{n:'Family',d:'Your people at home, near or far',p:'E.g. we started having Friday dinners together again'},
+    pro:{n:'Professional',d:'Work, study and projects',p:'E.g. I dared to lead a project'},
+    ami:{n:'Friends',d:'The family we choose',p:'E.g. I got back in touch with a friend'},
+    per:{n:'Personal',d:'You with yourself',p:'E.g. I started running'}}};
+const TX={
+es:{title:'Hanukkah Wrap-Up',brand:'Jánuka 5787 · 2026',wrap:'Wrap Up',fn:'hanukkah-wrap-up-2026',
+ kick:'El rabino Sacks responde:',kickNo:'Es una pregunta difícil. El rabino Sacks responde:',
+ menorah:'Januquiá',cn:['vela encendida','velas encendidas'],mine:p=>`Tu januquiá: ${p}`,
+ cnt:k=>`${k} de 8 velas encendidas`,noName:'Sin nombre todavía',litTag:'encendida',
+ seeNone:'Encendé al menos una vela para verlo.',seeSome:k=>`Llevás ${k} de 8. Podés completarlas o verlo así.`,seeAll:'¡Tu januquiá está completa!',
+ candle:n=>`Vela ${n}`,first:'la primera noche',of8:'de 8',phNone:'Elegí primero una dimensión',
+ saveNext:'Guardar y seguir',save:'Guardar',light:'Encender vela',addPh:'Sumar foto',chgPh:'Cambiar foto',
+ mDim:'Elegí en qué parte de tu vida brilló esta vela.',mName:'Ponele un nombre a la vela.',
+ mLit:n=>`¡Vela ${n} encendida!`,mNext:(n,m)=>`¡Vela ${n} encendida! Seguimos con la ${m}.`,mAll:'¡Encendiste las 8 velas! Ya podés ver tu wrap up.',
+ phPrep:'Preparando la foto…',phNote:'Foto lista. Este navegador no guarda las fotos si cerrás la página: descargá tu wrap up antes de salir.',phErr:'No pudimos leer esa foto. Probá con otra en JPG o PNG.',
+ rn:n=>`El wrap up de Jánuka de ${n}`,rnNo:'Tu wrap up de Jánuka',rc:p=>`${p} en 2026`,
+ cheerMany:'Prendiste muchas velas este año.',cheerFew:'Cada vela que prendiste cuenta.',
+ spAll:'Y tu luz llegó a todas las partes de tu vida.',spSome:'Así se repartió tu luz este año.',
+ xs:['El shamash, la vela que encendió a las demás','La januquiá, lo que mantuvo todo junto','Los cerillos, lo que me dio la chispa'],
+ xsP:['La vela que encendió a las demás','Lo que mantuvo todo junto','Lo que me dio la chispa'],
+ qt:'Cada vela nueva se celebra, y ninguna reemplaza a las anteriores: juntas hacen la luz.',
+ q27:'¿Qué velas vas a prender en 2027?',pT1:'El wrap up de Jánuka',pT2:'Mi wrap up de Jánuka',pMine:'Mis velas',pSub:'Lo que encendí en 2026',
+ pN:'Las velas que quiero prender en 2027',rstSure:'¿Seguro? Tocá de nuevo para borrar todo',prep:'Preparando…',fail:'Algo falló al armar el archivo. Probá de nuevo.',
+ dOk:'Listo, tu archivo se descargó.',dNo:'Descarga cancelada.',dRate:'Hay otra descarga en curso. Probá de nuevo en unos segundos.',
+ dHost:'Esta app no puede guardar archivos. Abrí la página en un navegador o una computadora para descargarlo.',dFail:'No pudimos descargar el archivo. Probá de nuevo.',
+ dMaybe:'Si la descarga no empezó, abrí la página en claude.ai desde un navegador.',dNone:'La descarga no está disponible en esta vista. Abrí la página en claude.ai desde un navegador.'},
+en:{title:'Hanukkah Wrap-Up',brand:'Hanukkah 5787 · 2026',wrap:'Wrap Up',fn:'hanukkah-wrap-up-2026',
+ kick:'Rabbi Sacks answers:',kickNo:`It's a hard question. Rabbi Sacks answers:`,
+ menorah:'Menorah',cn:['candle lit','candles lit'],mine:p=>`Your menorah: ${p}`,
+ cnt:k=>`${k} of 8 candles lit`,noName:'No name yet',litTag:'lit',
+ seeNone:'Light at least one candle to see it.',seeSome:k=>`You've lit ${k} of 8. You can finish them or see it as it is.`,seeAll:'Your menorah is complete!',
+ candle:n=>`Candle ${n}`,first:'the first night',of8:'of 8',phNone:'Choose a dimension first',
+ saveNext:'Save and continue',save:'Save',light:'Light candle',addPh:'Add photo',chgPh:'Change photo',
+ mDim:'Choose which part of your life this candle lit up.',mName:'Give the candle a name.',
+ mLit:n=>`Candle ${n} lit!`,mNext:(n,m)=>`Candle ${n} lit! On to number ${m}.`,mAll:'You lit all 8 candles! You can now see your wrap up.',
+ phPrep:'Preparing the photo…',phNote:`Photo ready. This browser won't keep photos if you close the page: download your wrap up before leaving.`,phErr:`We couldn't read that photo. Try another one in JPG or PNG.`,
+ rn:n=>`${n}'s Hanukkah wrap up`,rnNo:'Your Hanukkah wrap up',rc:p=>`${p} in 2026`,
+ cheerMany:'You lit many candles this year.',cheerFew:'Every candle you lit counts.',
+ spAll:'And your light reached every part of your life.',spSome:'This is how your light spread this year.',
+ xs:['The shamash, the candle that lit all the others','The menorah, what held everything together','The matches, what gave me the spark'],
+ xsP:['The candle that lit the others','What held everything together','What gave me the spark'],
+ qt:'Every new candle is celebrated, and none replaces the ones before: together they make the light.',
+ q27:'What candles will you light in 2027?',pT1:'Hanukkah wrap up',pT2:'My Hanukkah wrap up',pMine:'My candles',pSub:'What I lit in 2026',
+ pN:'The candles I want to light in 2027',rstSure:'Sure? Tap again to delete everything',prep:'Preparing…',fail:'Something went wrong building the file. Try again.',
+ dOk:'Done, your file was downloaded.',dNo:'Download cancelled.',dRate:'Another download is in progress. Try again in a few seconds.',
+ dHost:`This app can't save files. Open the page in a browser or on a computer to download it.`,dFail:`We couldn't download the file. Try again.`,
+ dMaybe:`If the download didn't start, open the page on claude.ai in a browser.`,dNone:`Downloads aren't available in this view. Open the page on claude.ai in a browser.`}};
+const X=k=>TX[L][k];
+$$('[data-i]').forEach(el=>{T.es[el.dataset.i]=el.innerHTML});
+ATT.forEach(([d,a])=>$$(`[data-${d}]`).forEach(el=>{T.es[el.dataset[d]]=el.getAttribute(a)}));
+function setKick(){const k=$('#kick');k.textContent=S.ans==='no'?X('kickNo'):X('kick');if(ANIM){splitWords(k);indexWords(k.closest('.line'))}}
+function applyLang(){
+  document.documentElement.lang=L;document.title=X('title');
+  $$('[data-i]').forEach(el=>{el.innerHTML=T[L][el.dataset.i]??T.es[el.dataset.i]});
+  ATT.forEach(([d,a])=>$$(`[data-${d}]`).forEach(el=>el.setAttribute(a,T[L][el.dataset[d]]??T.es[el.dataset[d]])));
+  if(ANIM){$$('#story .line .t, #story .line .sub').forEach(el=>{if(el.dataset.i)splitWords(el)});$$('#story .line').forEach(indexWords)}
+  setKick();
+  $$('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+}
+function bindLang(){
+  $$('.lg').forEach(g=>{g.innerHTML='<button type="button" data-l="es" lang="es" aria-label="Español">ES</button><span aria-hidden="true">|</span><button type="button" data-l="en" lang="en" aria-label="English">EN</button>'});
+  document.addEventListener('click',e=>{const b=e.target.closest('.lg button');if(b&&b.dataset.l!==L)setLang(b.dataset.l)});
+}
+function setLang(l){
+  L=l;try{localStorage.setItem(LSK,l)}catch(e){}
+  applyLang();buildDims();fillEd();drawBoard();
+  if(!$('#res').hidden)fillRes(true);
+  rstArm=false;measure();req();
+}
+const DIMS=[{k:'fam',c:'#F4A3B8',s:'circle'},{k:'pro',c:'#7FB2F5',s:'square'},{k:'ami',c:'#FFD15C',s:'leaf'},{k:'per',c:'#B9A4F7',s:'drop'}]
+  .map(b=>({...b,get n(){return DT[L][b.k].n},get d(){return DT[L][b.k].d},get p(){return DT[L][b.k].p}}));
+const DM=Object.fromEntries(DIMS.map(d=>[d.k,d]));
+const SH={circle:'M0 50A50 50 0 1 0 100 50A50 50 0 1 0 0 50Z',square:'M0 0H100V100H0Z',leaf:'M50 0H100V50A50 50 0 0 1 50 100H0V50A50 50 0 0 1 50 0Z',drop:'M50 0H100V50A50 50 0 1 1 0 50A50 50 0 0 1 50 0Z',one:'M0 0H100V50A50 50 0 0 1 50 100H0Z'};
+const ROT=' transform="translate(50 50) rotate(-45) scale(.72) translate(-50 -50)"';
+const shp=(s,c,z)=>`<svg class="sh" viewBox="0 0 100 100" width="${z}" height="${z}" aria-hidden="true"><path d="${SH[s]}" fill="${c}"${s==='drop'?ROT:''}/></svg>`;
+const plural=n=>`${n} ${X('cn')[n===1?0:1]}`;
+const join=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];
+
+/* ---------- januquiá ---------- */
+let gid=0;
+const geo=k=>{const sh=k===4;return{x:20+k*40,sh,top:sh?30:46,hy:sh?106:122,hh:sh?44:28}};
+const nOf=k=>k>4?8-k:7-k; // ranura → número de vela (0 = primera noche, a la derecha)
+const flame=(x,t,w)=>`M${x} ${t-32}C${x+w} ${t-19} ${x+w} ${t-7} ${x} ${t-3}C${x-w} ${t-7} ${x-w} ${t-19} ${x} ${t-32}Z`;
+function jsvg(cs,o={}){
+  const id='gl'+(++gid);
+  let h=`<svg viewBox="0 -22 360 198" class="jk" role="img" aria-label="${esc(o.label||X('menorah'))}"><defs><radialGradient id="${id}"><stop offset="0" stop-color="#FFB23F" stop-opacity=".6"/><stop offset=".45" stop-color="#FFB23F" stop-opacity=".16"/><stop offset="1" stop-color="#FFB23F" stop-opacity="0"/></radialGradient></defs><rect x="4" y="150" width="352" height="12" rx="6" fill="#E9E6F5"/>`;
+  for(let k=0;k<9;k++){
+    const g=geo(k),n=g.sh?-1:nOf(k),c=g.sh?{col:'#E9E6F5',lit:o.sham!==false}:cs[n],x=g.x,t=g.top;
+    h+=`<rect x="${x-12}" y="${g.hy}" width="24" height="${g.hh}" rx="8" fill="#E9E6F5"/>`;
+    if(c.s)h+=`<g transform="translate(${x-6} ${g.hy+g.hh/2-6}) scale(.12)"><path d="${SH[c.s]}" fill="${c.col}"${c.s==='drop'?ROT:''}/></g>`;
+    h+=`<rect class="cn" x="${x-4}" y="${t}" width="8" height="${g.hy-t}" rx="2.5" fill="${c.col}"/><rect x="${x-.8}" y="${t-5}" width="1.6" height="5" rx=".8" fill="#2B2A44"/>`;
+    h+=`<g class="fl${c.lit?' on':''}" data-n="${g.sh?'s':n}"><circle cx="${x}" cy="${t-16}" r="25" fill="url(#${id})"/><g class="fp" style="animation-delay:-${((k*.37)%1.6).toFixed(2)}s"><path d="${flame(x,t,7.5)}" fill="#FFB23F"/><path d="M${x} ${t-20}C${x+3.6} ${t-13} ${x+3.6} ${t-7} ${x} ${t-5}C${x-3.6} ${t-7} ${x-3.6} ${t-13} ${x} ${t-20}Z" fill="#FFF1C9"/></g></g>`;
+    if(o.sel===n)h+=`<path d="M${x-7} 175L${x+7} 175L${x} 167Z" fill="#fff"/>`;
+    if(o.hit&&!g.sh)h+=`<rect class="hit" data-n="${n}" x="${x-19}" y="-22" width="38" height="186" fill="transparent"/>`;
+  }
+  return h+'</svg>';
+}
+
+/* ---------- hero tiles ---------- */
+{const rows=[['square','#2C3E92'],['one','#4362BC'],['leaf','#6F92DA'],['drop','#A9C9F5'],['circle','#FFB23F']];
+ $('#tiles').innerHTML=rows.map(([s,c],r)=>[0,1,2,3].map(i=>`<svg viewBox="0 0 100 100" style="animation-delay:${(.15+r*.12+i*.05).toFixed(2)}s"><path d="${SH[s==='drop'?'drop':s]}" fill="${c}"/></svg>`).join('')).join('');}
+
+/* ---------- relato con scroll ---------- */
+// El scroll decide qué frase está activa; la animación corre a su propio ritmo.
+function splitWords(el){
+  const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+  nodes.forEach(n=>{if(n.parentNode.classList?.contains('w'))return;const f=document.createDocumentFragment();
+    n.textContent.split(/(\s+)/).forEach(pt=>{if(!pt)return;if(/^\s+$/.test(pt))f.appendChild(document.createTextNode(pt));else{const w=document.createElement('span');w.className='w';w.textContent=pt;f.appendChild(w)}});
+    n.replaceWith(f)});
+}
+function indexWords(l){l.querySelectorAll('.w').forEach((w,j)=>w.style.setProperty('--i',j))}
+if(ANIM){$$('#story .line .t, #story .line .kick, #story .line .sub').forEach(splitWords);$$('#story .line').forEach(indexWords)}
+const jfix=$('#jfix');
+jfix.innerHTML=jsvg(Array.from({length:8},()=>({col:'#A9C9F5',lit:false})));
+let stops=[],actTop=0,heroEnd=0,litNow=-1,tick=false,activeLine=null;
+function measure(){
+  const vh=innerHeight;stops=[];
+  $$('.scene').filter(s=>s.offsetParent!==null).forEach((s,si)=>{
+    const top=s.getBoundingClientRect().top+scrollY,range=Math.max(1,s.offsetHeight-vh),ls=$$('.line').filter(l=>s.contains(l)),n=ls.length;
+    ls.forEach((l,i)=>{
+      const start=si===0&&i===0?-1e9:top+range*(i/n)-(i===0?vh*.45:0);
+      const mark=si===0?0:Math.round(range*((i+.4)/n));
+      stops.push({l,start,snap:top+mark});
+    });
+    if(si===0)heroEnd=top+range;
+  });
+  const a=$('#act');actTop=a.offsetParent?a.getBoundingClientRect().top+scrollY:1e9;
+}
+function frame(){
+  tick=false;const y=scrollY,vh=innerHeight;
+  let cur=null;for(const st of stops){if(st.start<=y+vh*.05)cur=st;else break}
+  const l=cur&&cur.l;
+  if(l!==activeLine){
+    let past=true;
+    for(const st of stops){if(st.l===l){past=false;continue}st.l.classList.remove('on');st.l.classList.toggle('past',past)}
+    if(l){l.classList.remove('past');l.classList.add('on')}
+    activeLine=l;
+  }
+  const inStory=y<actTop-vh*.5;
+  const mood=inStory&&l?l.dataset.bg||'':'';
+  if(mood)document.documentElement.dataset.mood=mood;else delete document.documentElement.dataset.mood;
+  const lit=l?+(l.dataset.lit||0):0;
+  if(lit!==litNow){litNow=lit;jfix.querySelectorAll('.fl').forEach(f=>{const n=f.dataset.n;f.classList.toggle('on',n==='s'||(+n<lit))})}
+  jfix.classList.toggle('on',y>heroEnd*.6&&y<actTop-vh*.85);
+  $('.top').classList.toggle('off',y>actTop-vh*.4);
+}
+const req=()=>{if(!tick){tick=true;requestAnimationFrame(frame)}};
+addEventListener('scroll',req,{passive:true});
+addEventListener('resize',()=>{measure();req()});
+const scrollToY=y=>scrollTo({top:y,behavior:ANIM?'smooth':'auto'});
+function reveal(){if($('#after').hidden){$('#after').hidden=false;measure();frame()}}
+$$('[data-a]').forEach(b=>b.addEventListener('click',()=>{
+  S.ans=b.dataset.a;save();
+  reveal();setKick();
+  const st=stops.find(x=>$('#sAns').contains(x.l));
+  if(st)setTimeout(()=>scrollToY(st.snap),60);
+}));
+const goAct=()=>{reveal();scrollToY($('#act').getBoundingClientRect().top+scrollY)};
+$('#start').addEventListener('click',goAct);
+$('#skip').addEventListener('click',goAct);
+
+/* ---------- estado ---------- */
+const KEY='januca-wrap-2026';
+const blank=()=>({name:'',c:Array.from({length:8},()=>({d:'',t:'',n:'',ph:'',lit:false})),x:{sh:'',jk:'',ce:''},ans:'',next:''});
+let S=blank(),cur=0,photoNote=false;
+function loadState(d){
+  if(!d||!Array.isArray(d.c))return;
+  const b=blank();S={...b,...d,x:{...b.x,...(d.x||{})},c:b.c.map((c,i)=>({...c,...(d.c[i]||{})}))};
+}
+try{loadState(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){}
+let svT;
+function save(){clearTimeout(svT);svT=setTimeout(()=>{
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){
+    try{localStorage.setItem(KEY,JSON.stringify({...S,c:S.c.map(c=>({...c,ph:''}))}));photoNote=true}catch(e2){}
+  }},250)}
+try{window.claude?.hot?.snapshot?.(()=>S)}catch(e){}
+
+/* ---------- actividad ---------- */
+function buildDims(){$('#dims').innerHTML=DIMS.map(d=>`<div class="dm">${shp(d.s,d.c,34)}<div><b>${d.n}</b><span>${d.d}</span></div></div>`).join('');
+$('#chips').innerHTML=DIMS.map(d=>`<button type="button" class="chip" role="radio" aria-checked="false" data-k="${d.k}" style="--c:${d.c}">${shp(d.s,d.c,24)}${d.n}</button>`).join('')}
+buildDims();
+const cands=(sel=true)=>S.c.map(c=>({col:c.d?DM[c.d].c:'rgba(233,230,245,.24)',lit:c.lit,s:c.d?DM[c.d].s:''}));
+const nLit=()=>S.c.filter(c=>c.lit).length;
+function drawBoard(justLit){
+  const cs=cands();if(justLit!=null)cs[justLit].lit=false;
+  $('#jb').innerHTML=jsvg(cs,{sel:cur,hit:true,label:X('mine')(plural(nLit()))});
+  if(justLit!=null)requestAnimationFrame(()=>requestAnimationFrame(()=>$(`#jb .fl[data-n="${justLit}"]`)?.classList.add('on')));
+  const k=nLit();$('#cnt').textContent=X('cnt')(k);
+  $('#lst').innerHTML=S.c.map((c,i)=>`<li><button type="button" class="li${i===cur?' cur':''}" data-n="${i}" aria-current="${i===cur}"><span class="n">${i+1}</span>${c.d?shp(DM[c.d].s,DM[c.d].c,22):'<svg class="sh" width="22" height="22" aria-hidden="true"></svg>'}<span class="tt${c.t?'':' off'}">${c.t?esc(c.t):X('noName')}</span>${c.lit?`<span class="ok">${X('litTag')}</span>`:''}</button></li>`).join('');
+  $('#see').disabled=!k;
+  $('#seeh').textContent=!k?X('seeNone'):k<8?X('seeSome')(k):X('seeAll');
+  $('#skip').hidden=!k;
+}
+function fillEd(){
+  const c=S.c[cur];
+  $('#edt').innerHTML=`${X('candle')(cur+1)}<small>${cur===0?X('first'):X('of8')}</small>`;
+  $$('.chip').forEach(b=>b.setAttribute('aria-checked',b.dataset.k===c.d));
+  $('#vt').value=c.t;$('#vn').value=c.n;
+  $('#vt').placeholder=c.d?DM[c.d].p:X('phNone');
+  $('#pim').hidden=!c.ph;if(c.ph)$('#pim').src=c.ph;else $('#pim').removeAttribute('src');
+  $('#prm').hidden=!c.ph;$('#pbt').textContent=c.ph?X('chgPh'):X('addPh');
+  $('#lit').textContent=c.lit?(cur<7?X('saveNext'):X('save')):X('light');
+  $('#off').hidden=!c.lit;$('#msg').textContent='';
+  $('#prv').disabled=cur===0;$('#nxt').disabled=cur===7;
+}
+function select(i){cur=Math.max(0,Math.min(7,i));fillEd();drawBoard()}
+$('#jb').addEventListener('click',e=>{const h=e.target.closest('.hit');if(h)select(+h.dataset.n)});
+$('#lst').addEventListener('click',e=>{const b=e.target.closest('.li');if(b){select(+b.dataset.n);if(innerWidth<900)$('#ed').scrollIntoView({behavior:ANIM?'smooth':'auto',block:'start'})}});
+$('#prv').addEventListener('click',()=>select(cur-1));
+$('#nxt').addEventListener('click',()=>select(cur+1));
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.c[cur].d=b.dataset.k;save();fillEd();drawBoard();$('#vt').focus()});
+$('#chips').addEventListener('keydown',e=>{if(!/Arrow/.test(e.key))return;e.preventDefault();const i=DIMS.findIndex(d=>d.k===S.c[cur].d),j=(Math.max(0,i)+(/Right|Down/.test(e.key)?1:3))%4;S.c[cur].d=DIMS[j].k;save();fillEd();drawBoard();$(`.chip[data-k="${DIMS[j].k}"]`).focus()});
+$('#vt').addEventListener('input',e=>{S.c[cur].t=e.target.value;save();if(S.c[cur].lit)drawBoard()});
+$('#vn').addEventListener('input',e=>{S.c[cur].n=e.target.value;save()});
+$('#nm').value=S.name;$('#nm').addEventListener('input',e=>{S.name=e.target.value.trim();save()});
+[['xsh','sh'],['xjk','jk'],['xce','ce']].forEach(([id,k])=>{$('#'+id).value=S.x[k];$('#'+id).addEventListener('input',e=>{S.x[k]=e.target.value;save()})});
+if(S.x.sh||S.x.jk||S.x.ce)$('.xt').open=true;
+$('#xnx').value=S.next||'';$('#xnx').addEventListener('input',e=>{S.next=e.target.value;save()});
+$('#ed').addEventListener('submit',e=>{
+  e.preventDefault();const c=S.c[cur];
+  if(!c.d){$('#msg').textContent=X('mDim');return}
+  if(!c.t.trim()){$('#msg').textContent=X('mName');$('#vt').focus();return}
+  c.t=c.t.trim();const was=c.lit;c.lit=true;save();
+  if(!was){const done=cur;fillEd();drawBoard(cur);$('#msg').textContent=X('mLit')(done+1);
+    const nx=S.c.findIndex((v,i)=>i>done&&!v.lit),nx2=nx<0?S.c.findIndex(v=>!v.lit):nx;
+    if(nx2>=0)setTimeout(()=>{if(cur!==done)return;select(nx2);$('#msg').textContent=X('mNext')(done+1,nx2+1)},1100);
+    else $('#msg').textContent=X('mAll');
+  }else if(cur<7)select(cur+1);else{fillEd();drawBoard()}
+});
+$('#off').addEventListener('click',()=>{S.c[cur].lit=false;save();fillEd();drawBoard()});
+$('#vf').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  $('#msg').textContent=X('phPrep');
+  try{
+    const u=URL.createObjectURL(f),im=new Image();im.src=u;await im.decode();
+    const r=Math.min(1,1200/Math.max(im.naturalWidth,im.naturalHeight)),cv=document.createElement('canvas');
+    cv.width=Math.round(im.naturalWidth*r);cv.height=Math.round(im.naturalHeight*r);
+    cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);
+    S.c[cur].ph=cv.toDataURL('image/jpeg',.84);save();fillEd();
+    setTimeout(()=>{if(photoNote)$('#msg').textContent=X('phNote')},400);
+  }catch(err){$('#msg').textContent=X('phErr')}
+});
+$('#prm').addEventListener('click',()=>{S.c[cur].ph='';save();fillEd()});
+
+/* ---------- resultado ---------- */
+function stats(){
+  const lit=S.c.map((c,i)=>({...c,i})).filter(c=>c.lit);
+  const cnt=DIMS.map(d=>lit.filter(c=>c.d===d.k).length),mx=Math.max(...cnt);
+  return{lit,cnt,mx,tops:DIMS.filter((d,i)=>cnt[i]===mx&&mx>0)};
+}
+const cheer=st=>st.lit.length>=4?X('cheerMany'):X('cheerFew');
+const spread=st=>st.cnt.every(c=>c>0)?X('spAll'):X('spSome');
+let io;
+function fillRes(instant){
+  const st=stats();
+  $('#rn').textContent=S.name?X('rn')(S.name):X('rnNo');
+  $('#rj').innerHTML=jsvg(cands(),{label:plural(st.lit.length)});
+  $('#rc').textContent=X('rc')(plural(st.lit.length));
+  $('#rts').innerHTML=st.lit.map(c=>shp(DM[c.d].s,DM[c.d].c,34)).join('');
+  $('#rt').textContent=cheer(st);
+  $('#rtd').textContent=spread(st);
+  $('#rb').innerHTML=DIMS.map((d,i)=>{const w=st.lit.length?st.cnt[i]/st.lit.length*100:0;return`<div class="bar"><span class="nm">${shp(d.s,d.c,20)}${d.n}</span><span class="tr"><i style="width:${instant?w:0}%;background:${d.c}" data-w="${w}"></i></span><span class="v">${st.cnt[i]}</span></div>`}).join('');
+  $('#rcd').innerHTML=st.lit.map(c=>{const d=DM[c.d];return`<article class="cd"><div class="pic" style="background:color-mix(in srgb,${d.c} 22%,transparent)">${c.ph?`<img src="${c.ph}" alt="">`:shp(d.s,d.c,96)}</div><div class="bd"><p class="mt">${shp(d.s,d.c,16)}${X('candle')(c.i+1)} · ${d.n}</p><h4>${esc(c.t)}</h4>${c.n.trim()?`<p>${esc(c.n)}</p>`:''}</div></article>`}).join('');
+  const xs=X('xs').map((a,i)=>[a,[S.x.sh,S.x.jk,S.x.ce][i]]).filter(x=>x[1].trim());
+  $('#rx').innerHTML=xs.map(([a,b])=>`<div><b>${a}</b>${esc(b)}</div>`).join('');
+}
+function showRes(){
+  fillRes(false);
+  $('#res').hidden=false;$('#st').textContent='';
+  io?.disconnect();
+  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');e.target.querySelectorAll('.tr i').forEach(i=>i.style.width=i.dataset.w+'%');io.unobserve(e.target)}}),{threshold:.18});
+  $$('.rv').forEach(r=>{if(!ANIM){r.classList.add('seen');r.querySelectorAll('.tr i').forEach(i=>i.style.width=i.dataset.w+'%')}else{r.classList.remove('seen');io.observe(r)}});
+  measure();setTimeout(()=>scrollToY($('#res').getBoundingClientRect().top+scrollY),50);
+}
+$('#see').addEventListener('click',showRes);
+$('#edit').addEventListener('click',()=>scrollToY($('#act').getBoundingClientRect().top+scrollY));
+let rstArm=false;
+$('#rst').addEventListener('click',e=>{
+  if(!rstArm){rstArm=true;e.target.textContent=X('rstSure');setTimeout(()=>{rstArm=false;e.target.textContent=T[L].rst},4000);return}
+  S=blank();try{localStorage.removeItem(KEY)}catch(e2){}
+  $('#res').hidden=true;$('#nm').value='';$('#xnx').value='';['xsh','xjk','xce'].forEach(i=>$('#'+i).value='');select(0);
+  rstArm=false;e.target.textContent=T[L].rst;goAct();
+});
+
+/* ---------- dibujo para PDF e imagen ---------- */
+const FF=(w,z)=>`${w} ${z}px Outfit, system-ui, -apple-system, sans-serif`;
+function wrapT(x,t,mw,max){
+  const ws=String(t).split(/\s+/).filter(Boolean),out=[];let ln='';
+  for(const w of ws){const s=ln?ln+' '+w:w;if(x.measureText(s).width>mw&&ln){out.push(ln);ln=w}else ln=s}
+  if(ln)out.push(ln);
+  if(out.length>max){out.length=max;let l=out[max-1];while(l&&x.measureText(l+'…').width>mw)l=l.slice(0,-1);out[max-1]=l.trimEnd()+'…'}
+  return out.map(l=>{if(x.measureText(l).width<=mw)return l;while(l&&x.measureText(l+'…').width>mw)l=l.slice(0,-1);return l+'…'});
+}
+function text(x,t,px,py,o){x.font=FF(o.w||400,o.z);x.fillStyle=o.c;x.textAlign=o.a||'left';x.textBaseline='alphabetic';const ls=wrapT(x,t,o.mw||9999,o.max||1);ls.forEach((l,i)=>x.fillText(l,px,py+i*(o.lh||o.z*1.2)));return ls.length*(o.lh||o.z*1.2)}
+function shapeC(x,s,px,py,z,c){x.save();x.translate(px,py);x.scale(z/100,z/100);if(s==='drop'){x.translate(50,50);x.rotate(-Math.PI/4);x.scale(.72,.72);x.translate(-50,-50)}x.fillStyle=c;x.fill(new Path2D(SH[s]));x.restore()}
+function rrect(x,px,py,w,h,r){x.beginPath();if(x.roundRect)x.roundRect(px,py,w,h,r);else x.rect(px,py,w,h)}
+function janC(x,X,Y,W,cs){
+  const k=W/360;x.save();x.translate(X,Y+22*k);x.scale(k,k);
+  const cream='#E9E6F5';x.fillStyle=cream;rrect(x,4,150,352,12,6);x.fill();
+  for(let s=0;s<9;s++){
+    const g=geo(s),n=g.sh?-1:nOf(s),c=g.sh?{col:cream,lit:true}:cs[n],px=g.x,t=g.top;
+    if(c.lit){const gr=x.createRadialGradient(px,t-16,0,px,t-16,25);gr.addColorStop(0,'rgba(255,178,63,.6)');gr.addColorStop(.45,'rgba(255,178,63,.16)');gr.addColorStop(1,'rgba(255,178,63,0)');x.fillStyle=gr;x.beginPath();x.arc(px,t-16,25,0,7);x.fill()}
+    x.fillStyle=cream;rrect(x,px-12,g.hy,24,g.hh,8);x.fill();
+    if(c.s)shapeC(x,c.s,px-6,g.hy+g.hh/2-6,12,c.col);
+    x.fillStyle=c.col;rrect(x,px-4,t,8,g.hy-t,2.5);x.fill();
+    x.fillStyle='#2B2A44';x.fillRect(px-.8,t-5,1.6,5);
+    if(c.lit){x.fillStyle='#FFB23F';x.fill(new Path2D(flame(px,t,7.5)));x.fillStyle='#FFF1C9';x.fill(new Path2D(`M${px} ${t-20}C${px+3.6} ${t-13} ${px+3.6} ${t-7} ${px} ${t-5}C${px-3.6} ${t-7} ${px-3.6} ${t-13} ${px} ${t-20}Z`))}
+  }
+  x.restore();
+}
+function cover(x,img,px,py,w,h,r){x.save();rrect(x,px,py,w,h,r);x.clip();const sc=Math.max(w/img.naturalWidth,h/img.naturalHeight),iw=img.naturalWidth*sc,ih=img.naturalHeight*sc;x.drawImage(img,px+(w-iw)/2,py+(h-ih)/2,iw,ih);x.restore()}
+const canvasOf=(W,H,sc)=>{const c=document.createElement('canvas');c.width=W*sc;c.height=H*sc;const x=c.getContext('2d');x.scale(sc,sc);return[c,x]};
+function q27(x,px,py,mw){let z=64;const t=X('q27');do{x.font=`italic 400 ${z}px "Instrument Serif", Georgia, serif`;z-=2}while(x.measureText(t).width>mw&&z>30);x.fillStyle='#FFB23F';x.textAlign='left';x.fillText(t,px,py)}
+const NAVY='#0E1540',INK='#F4F5FF',MUTE='#B4BCE4';
+async function imgs(){const m={};await Promise.all(S.c.map(async(c,i)=>{if(c.lit&&c.ph){const im=new Image();im.src=c.ph;try{await im.decode();m[i]=im}catch(e){}}}));return m}
+async function fonts(){try{await Promise.all([...[400,600,700,800].map(w=>document.fonts.load(FF(w,40))),document.fonts.load('italic 400 40px "Instrument Serif"')])}catch(e){}}
+const who=()=>S.name?S.name:'';
+function page1(){
+  const W=1240,H=1754,[cv,x]=canvasOf(W,H,2),st=stats();
+  x.fillStyle=NAVY;x.fillRect(0,0,W,H);
+  text(x,X('brand'),96,120,{z:24,c:MUTE,w:500});
+  text(x,X('wrap'),W-96,120,{z:24,c:MUTE,w:500,a:'right'});
+  let y=250;y+=text(x,X('pT1'),96,y,{z:86,w:800,c:INK,mw:1048,max:2,lh:92});
+  if(who())text(x,who(),96,y,{z:86,w:800,c:'#A9C9F5',mw:1048,max:1});
+  janC(x,140,y+60,960,cands());
+  y+=60+960*198/360+40;
+  text(x,X('rc')(plural(st.lit.length)),W/2,y,{z:40,w:600,c:INK,a:'center'});
+  y+=50;const tw=(1048-3*24)/4;
+  DIMS.forEach((d,i)=>{const tx=96+i*(tw+24);x.fillStyle='rgba(255,255,255,.06)';rrect(x,tx,y,tw,250,24);x.fill();shapeC(x,d.s,tx+28,y+28,64,d.c);text(x,String(st.cnt[i]),tx+tw-28,y+92,{z:72,w:800,c:INK,a:'right'});text(x,d.n,tx+28,y+210,{z:30,w:600,c:INK,mw:tw-56});});
+  y+=320;text(x,cheer(st),96,y,{z:40,w:700,c:INK,mw:1048,max:2,lh:48});
+  const xs=X('xsP').map((a,i)=>[a,[S.x.sh,S.x.jk,S.x.ce][i]]).filter(e=>e[1].trim());
+  if(xs.length){y+=80;const cw=(1048-(xs.length-1)*32)/xs.length;xs.forEach(([a,b],i)=>{const cx=96+i*(cw+32);x.fillStyle='rgba(255,255,255,.2)';x.fillRect(cx,y-34,cw,2);text(x,a,cx,y,{z:22,c:MUTE,w:500,mw:cw});text(x,b,cx,y+40,{z:26,c:INK,mw:cw,max:4,lh:34})})}
+  text(x,X('qt'),96,H-210,{z:26,w:500,c:MUTE,mw:1048,max:2,lh:34});
+  q27(x,96,H-100,1048);
+  return cv;
+}
+function page2(pics){
+  const W=1240,H=1754,[cv,x]=canvasOf(W,H,2),st=stats(),L='#F5F6FD';
+  x.fillStyle=L;x.fillRect(0,0,W,H);
+  text(x,X('pMine'),96,170,{z:68,w:800,c:NAVY});
+  text(x,X('pSub'),96,222,{z:28,c:'#4B5590',w:500});
+  const cw=(1048-32)/2,ch=316,gy=28;
+  st.lit.forEach((c,j)=>{
+    const d=DM[c.d],cx=96+(j%2)*(cw+32),cy=270+Math.floor(j/2)*(ch+gy);
+    x.fillStyle='#fff';rrect(x,cx,cy,cw,ch,26);x.fill();
+    const pw=200,ph=ch-40;
+    if(pics[c.i])cover(x,pics[c.i],cx+20,cy+20,pw,ph,18);
+    else{x.fillStyle=d.c+'55';rrect(x,cx+20,cy+20,pw,ph,18);x.fill();shapeC(x,d.s,cx+20+pw/2-55,cy+20+ph/2-55,110,d.c)}
+    const tx=cx+20+pw+24,tw=cw-pw-64;
+    shapeC(x,d.s,tx,cy+34,18,d.c);text(x,`${X('candle')(c.i+1)} · ${d.n}`,tx+28,cy+50,{z:20,c:'#4B5590',w:500,mw:tw-28});
+    let ty=cy+96;ty+=text(x,c.t,tx,ty,{z:30,w:700,c:NAVY,mw:tw,max:3,lh:35});
+    if(c.n.trim())text(x,c.n,tx,ty+10,{z:20,c:'#4B5590',mw:tw,max:Math.max(1,Math.floor((cy+ch-24-ty)/26)),lh:26});
+  });
+  text(x,`${who()?who()+' · ':''}${X('brand')}`,96,H-70,{z:20,c:'#4B5590',w:500});
+  return cv;
+}
+function page3(){
+  const W=1240,H=1754,[cv,x]=canvasOf(W,H,2);
+  x.fillStyle=NAVY;x.fillRect(0,0,W,H);
+  text(x,X('brand'),96,120,{z:24,c:MUTE,w:500});
+  x.font='italic 400 76px "Instrument Serif", Georgia, serif';x.fillStyle='#FFB23F';x.textAlign='left';
+  const tl=wrapT(x,X('pN'),1048,3);tl.forEach((l,i)=>x.fillText(l,96,300+i*84));
+  const y=300+tl.length*84+40;
+  text(x,S.next.trim(),96,y,{z:44,w:500,c:INK,mw:1048,max:16,lh:62});
+  janC(x,320,H-420,600,cands().map(c=>({...c,lit:false})));
+  text(x,`${who()?who()+' · ':''}${X('brand')}`,96,H-70,{z:20,c:MUTE,w:500});
+  return cv;
+}
+function story(){
+  const W=1080,H=1920,[cv,x]=canvasOf(W,H,1),st=stats();
+  x.fillStyle=NAVY;x.fillRect(0,0,W,H);
+  text(x,X('brand'),80,130,{z:30,c:MUTE,w:500});
+  let y=250;y+=text(x,X('pT2'),80,y,{z:L==='en'?80:92,w:800,c:INK,mw:920,max:2,lh:96});
+  if(who())text(x,who(),80,y,{z:44,w:600,c:'#A9C9F5',mw:920});
+  y+=40;janC(x,160,y,760,cands());y+=760*198/360+50;
+  text(x,`${plural(st.lit.length)}. ${cheer(st)}`,80,y,{z:34,w:600,c:INK,mw:920,max:2,lh:42});
+  y+=100;st.lit.forEach(c=>{const d=DM[c.d];shapeC(x,d.s,80,y-32,38,d.c);text(x,c.t,144,y,{z:34,w:600,c:INK,mw:856});text(x,d.n,144,y+34,{z:24,c:MUTE});y+=88});
+  q27(x,80,H-110,920);
+  return cv;
+}
+const toBytes=(c,t,q)=>new Promise((r,j)=>c.toBlob(b=>b?b.arrayBuffer().then(a=>r(new Uint8Array(a))):j(new Error('blob')),t,q));
+async function makePdf(cvs){
+  const enc=new TextEncoder(),parts=[],offs=[];let len=0;
+  const put=b=>{if(typeof b==='string')b=enc.encode(b);parts.push(b);len+=b.length};
+  const jpg=await Promise.all(cvs.map(c=>toBytes(c,'image/jpeg',.9)));
+  const n=cvs.length,tot=2+3*n,PW=595.28,PH=841.89;
+  put('%PDF-1.4\n%âãÏÓ\n');
+  offs[1]=len;put('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+  offs[2]=len;put(`2 0 obj\n<< /Type /Pages /Kids [${cvs.map((c,i)=>`${3+3*i} 0 R`).join(' ')}] /Count ${n} >>\nendobj\n`);
+  cvs.forEach((c,i)=>{
+    const p=3+3*i,cs=`q ${PW} 0 0 ${PH} 0 0 cm /Im0 Do Q`;
+    offs[p]=len;put(`${p} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im0 ${p+2} 0 R >> >> /Contents ${p+1} 0 R >>\nendobj\n`);
+    offs[p+1]=len;put(`${p+1} 0 obj\n<< /Length ${cs.length} >>\nstream\n${cs}\nendstream\nendobj\n`);
+    offs[p+2]=len;put(`${p+2} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${c.width} /Height ${c.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg[i].length} >>\nstream\n`);put(jpg[i]);put('\nendstream\nendobj\n');
+  });
+  const xo=len;put(`xref\n0 ${tot+1}\n0000000000 65535 f \n`);
+  for(let i=1;i<=tot;i++)put(String(offs[i]).padStart(10,'0')+' 00000 n \n');
+  put(`trailer\n<< /Size ${tot+1} /Root 1 0 R >>\nstartxref\n${xo}\n%%EOF`);
+  return new Blob(parts,{type:'application/pdf'});
+}
+window.__wrap={makePdf,page1,page2,page3,story,imgs,fonts,S:()=>S,T,TX,setLang,lang:()=>L};
+
+/* ---------- descargas ---------- */
+let DL=null;
+(async()=>{try{DL=await window.claude?.use?.('downloads')}catch(e){DL=null}})();
+const fname=e=>`${X('fn')}${S.name?'-'+S.name.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase():''}.${e}`;
+async function deliver(blob,name){
+  if(DL){
+    try{await DL.save({filename:name,data:blob});return X('dOk')}
+    catch(err){const c=err?.code;
+      if(c==='declined')return X('dNo');
+      if(c==='rate_limited')return X('dRate');
+      if(c==='host_unavailable')return X('dHost');
+      if(c!=='unavailable'&&c!=='not_granted')return X('dFail');}
+  }
+  try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return X('dMaybe')}
+  catch(e){return X('dNone')}
+}
+async function run(btn,fn){
+  const st=$('#st'),lb=btn.textContent;btn.disabled=true;btn.textContent=X('prep');st.textContent='';
+  try{await fonts();st.textContent=await fn()}catch(e){st.textContent=X('fail')}
+  btn.disabled=false;btn.textContent=lb;
+}
+$('#dpdf').addEventListener('click',e=>run(e.currentTarget,async()=>{const p=await imgs();return deliver(await makePdf([page1(),page2(p),...(S.next.trim()?[page3()]:[])]),fname('pdf'))}));
+$('#dpng').addEventListener('click',e=>run(e.currentTarget,async()=>deliver(new Blob([await toBytes(story(),'image/png')],{type:'image/png'}),fname('png'))));
+
+/* ---------- arranque ---------- */
+bindLang();applyLang();
+select(S.c.findIndex(c=>!c.lit)<0?0:S.c.findIndex(c=>!c.lit));
+measure();frame();
+document.fonts?.ready?.then(()=>{measure();req()});
+}
+</script>
+</body>
+</html>
